@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEO 101E Term Work</title>
+<style>
+body{font-family:Verdana,sans-serif;background:#eef3f1;color:#14302b;max-width:600px;margin:auto;padding:16px}
+h1{border-bottom:4px double #1f6f5c;padding-bottom:8px}
+section{background:#fff;border:1px solid #9bbab1;padding:16px;margin-top:20px}
+label{display:block;margin-top:10px}
+input,button{box-sizing:border-box;width:100%;font-size:16px;padding:10px;margin-top:4px}
+button{background:#1f6f5c;color:#fff;border:0;margin-top:14px}
+pre{white-space:pre-wrap;line-height:1.6;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<h1>Geomatics Engineering</h1>
+<p>Ad Soyad: Rana Şavşatlı<br>Öğrenci No: 010250516</p>
+
+<section>
+<h2>1. B noktasının koordinatı</h2>
+<label>X<sub>A</sub> (m)<input id="xa" type="number" step="any"></label>
+<label>Y<sub>A</sub> (m)<input id="ya" type="number" step="any"></label>
+<label>Yatay mesafe S<sub>AB</sub> (m)<input id="s" type="number" step="any"></label>
+<label>Açıklık açısı t<sub>AB</sub> (grad)<input id="t" type="number" step="any"></label>
+<button onclick="koordinat()">Hesapla</button>
+<pre id="r1"></pre>
+</section>
+
+<section>
+<h2>2. Sin, cos, tan (derece ve grad)</h2>
+<label>Açı 1 (derece)<input class="a" type="number" step="any"></label>
+<label>Açı 2 (derece)<input class="a" type="number" step="any"></label>
+<label>Açı 3 (derece)<input class="a" type="number" step="any"></label>
+<label>Açı 4 (derece)<input class="a" type="number" step="any"></label>
+<button onclick="trig()">Hesapla</button>
+<pre id="r2"></pre>
+</section>
+
+<script>
+function koordinat(){
+  const v=['xa','ya','s','t'].map(i=>document.getElementById(i).value);
+  const out=document.getElementById('r1');
+  if(v.includes('')){out.textContent='Lütfen dört kutuyu da doldurun.';return;}
+  const [x,y,s,t]=v.map(Number), r=t*Math.PI/200;
+  out.textContent='XB = '+(x+s*Math.cos(r)).toFixed(3)+' m\nYB = '+(y+s*Math.sin(r)).toFixed(3)+' m';
+}
+function uc(r){
+  const tan=Math.abs(Math.cos(r))<1e-10?'tanımsız':Math.tan(r).toFixed(6);
+  return 'sin = '+Math.sin(r).toFixed(6)+'\ncos = '+Math.cos(r).toFixed(6)+'\ntan = '+tan;
+}
+function trig(){
+  const v=[...document.querySelectorAll('.a')].map(e=>e.value);
+  const out=document.getElementById('r2');
+  if(v.includes('')){out.textContent='Lütfen dört açıyı da girin.';return;}
+  out.textContent=v.map((d,i)=>{
+    const g=d*10/9;
+    return 'Açı '+(i+1)+'\n'+d+' derece:\n'+uc(d*Math.PI/180)+'\n'+g.toFixed(4)+' grad:\n'+uc(g*Math.PI/200);
+  }).join('\n\n');
+}
+</script>
+</body>
+</html>
